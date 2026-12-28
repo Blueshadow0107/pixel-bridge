@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Send files, URLs, or text from laptop -> Pixel 8a over KDE Connect (Tailscale).
+set -euo pipefail
+
+DEV_ID="0af3bf8db6b84b5d816939e56cd7d30f"
+
+if [ $# -eq 0 ]; then
+    echo "usage: send-to-pixel <file|url> [...] | send-to-pixel --text <message>" >&2
+    exit 2
+fi
+
+if [ "$1" = "--text" ]; then
+    shift
+    kdeconnect-cli -d "$DEV_ID" --share-text "$*"
+    echo "sent text to Pixel 8a ✓"
+    exit 0
+fi
+
+for item in "$@"; do
+    kdeconnect-cli -d "$DEV_ID" --share "$item"
+    echo "sent to Pixel 8a ✓ $item"
+done
